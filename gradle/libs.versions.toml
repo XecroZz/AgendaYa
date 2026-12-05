@@ -11,6 +11,8 @@ googleServices = "4.4.2"
 firebaseBom = "33.7.0"
 lifecycle = "2.8.7"
 workManager = "2.10.0"
+recyclerview = "1.3.2"
+cardview = "1.0.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -26,6 +28,8 @@ firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore
 lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
 lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
 work-runtime = { group = "androidx.work", name = "work-runtime", version.ref = "workManager" }
+recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
