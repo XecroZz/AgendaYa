@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "470668120519",
+    "project_id": "agendaya-3147e",
+    "storage_bucket": "agendaya-3147e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:470668120519:android:86795a826de39db86a89e2",
+        "android_client_info": {
+          "package_name": "com.itq.agendaya"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVgLiyrKh3cVfBI-JBc-rT5qG7L7gUApg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

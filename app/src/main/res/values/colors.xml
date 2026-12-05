@@ -1,5 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Light Theme Colors -->
+    <color name="md_theme_light_primary">#1D3557</color> <!-- Deep Navy -->
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#DCE4F2</color>
+    <color name="md_theme_light_onPrimaryContainer">#08172E</color>
+
+    <color name="md_theme_light_secondary">#457B9D</color> <!-- Slate Blue -->
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#D1E4F2</color>
+    <color name="md_theme_light_onSecondaryContainer">#102E42</color>
+
+    <color name="md_theme_light_tertiary">#E63946</color> <!-- Vibrant Coral -->
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#FFD9DC</color>
+    <color name="md_theme_light_onTertiaryContainer">#410007</color>
+
+    <color name="md_theme_light_error">#BA1A1A</color>
+    <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_background">#F8FAFC</color>
+    <color name="md_theme_light_onBackground">#1A1C1E</color>
+    <color name="md_theme_light_surface">#F8FAFC</color>
+    <color name="md_theme_light_onSurface">#1A1C1E</color>
+
+    <!-- Dark Theme Colors -->
+    <color name="md_theme_dark_primary">#A9C7F2</color>
+    <color name="md_theme_dark_onPrimary">#002F55</color>
+    <color name="md_theme_dark_primaryContainer">#1D3557</color>
+    <color name="md_theme_dark_onPrimaryContainer">#DCE4F2</color>
+
+    <color name="md_theme_dark_secondary">#9ECAE4</color>
+    <color name="md_theme_dark_onSecondary">#123447</color>
+    <color name="md_theme_dark_secondaryContainer">#457B9D</color>
+    <color name="md_theme_dark_onSecondaryContainer">#D1E4F2</color>
+
+    <color name="md_theme_dark_tertiary">#FFB3B8</color>
+    <color name="md_theme_dark_onTertiary">#680010</color>
+    <color name="md_theme_dark_tertiaryContainer">#93001A</color>
+    <color name="md_theme_dark_onTertiaryContainer">#FFD9DC</color>
+
+    <color name="md_theme_dark_error">#FFB4AB</color>
+    <color name="md_theme_dark_onError">#690005</color>
+    <color name="md_theme_dark_background">#1A1C1E</color>
+    <color name="md_theme_dark_onBackground">#E2E2E6</color>
+    <color name="md_theme_dark_surface">#1A1C1E</color>
+    <color name="md_theme_dark_onSurface">#E2E2E6</color>
 </resources>
