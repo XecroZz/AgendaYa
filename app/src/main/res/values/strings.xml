@@ -1,3 +1,23 @@
 <resources>
     <string name="app_name">AgendaYa - Reserva de Citas</string>
+    <string name="login_title">AgendaYa</string>
+    <string name="email_hint">Correo electrónico</string>
+    <string name="password_hint">Contraseña</string>
+    <string name="btn_login">Iniciar sesión</string>
+    <string name="btn_register_link">Crear cuenta nueva</string>
+    <string name="demo_cliente">Demo Cliente</string>
+    <string name="demo_negocio">Demo Negocio</string>
+    <string name="register_title">Crear Cuenta</string>
+    <string name="name_hint">Nombre completo</string>
+    <string name="phone_hint">Teléfono</string>
+    <string name="role_title">Selecciona tu rol</string>
+    <string name="role_cliente">Cliente</string>
+    <string name="role_negocio">Negocio / Proveedor</string>
+    <string name="btn_register">Registrarse</string>
+    <string name="action_logout">Cerrar sesión</string>
+    <string name="tab_servicios">Servicios</string>
+    <string name="tab_citas">Citas</string>
+    <string name="error_invalid_email">Correo inválido</string>
+    <string name="error_invalid_password">Mínimo 6 caracteres</string>
+    <string name="error_invalid_name">Nombre requerido</string>
 </resources>

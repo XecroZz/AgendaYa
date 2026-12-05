@@ -1,28 +1,39 @@
 package com.itq.agendaya.model;
 
 public class Usuario {
-    private String id;
+    public static final String ROL_CLIENTE = "CLIENTE";
+    public static final String ROL_NEGOCIO = "NEGOCIO";
+
+    private String uid;
     private String nombre;
-    private String email;
-    private String rol; // ej: "cliente", "proveedor"
+    private String correo;
+    private String telefono;
+    private String rol;
 
     // Constructor vacío requerido por Firestore
     public Usuario() {}
 
-    public Usuario(String id, String nombre, String email, String rol) {
-        this.id = id;
+    public Usuario(String uid, String nombre, String correo, String telefono, String rol) {
+        this.uid = uid;
         this.nombre = nombre;
-        this.email = email;
+        this.correo = correo;
+        this.telefono = telefono;
         this.rol = rol;
     }
 
     // Getters y Setters
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
+    public String getUid() { return uid; }
+    public void setUid(String uid) { this.uid = uid; }
+
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+
+    public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
     public String getRol() { return rol; }
     public void setRol(String rol) { this.rol = rol; }
 }
