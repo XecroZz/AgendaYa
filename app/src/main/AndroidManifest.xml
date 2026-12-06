@@ -35,5 +35,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".ui.servicios.ReservarCitaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AgendaYa" />
+
     </application>
 </manifest>

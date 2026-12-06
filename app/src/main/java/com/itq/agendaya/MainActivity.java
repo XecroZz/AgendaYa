@@ -4,16 +4,21 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.itq.agendaya.ui.auth.LoginActivity;
+import com.itq.agendaya.ui.citas.CitasFragment;
+import com.itq.agendaya.ui.servicios.ServiciosFragment;
 import com.itq.agendaya.viewmodel.AuthViewModel;
 
 public class MainActivity extends AppCompatActivity {
 
     private AuthViewModel authViewModel;
     private MaterialToolbar topAppBar;
+    private BottomNavigationView bottomNavigation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,12 +27,32 @@ public class MainActivity extends AppCompatActivity {
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         topAppBar = findViewById(R.id.topAppBar);
+        bottomNavigation = findViewById(R.id.bottomNavigation);
 
         setupToolbar();
         setupObservers();
+        setupNavigation();
 
         // Cargar datos del perfil del usuario actual (nombre y rol)
         authViewModel.fetchCurrentUserProfile();
+    }
+
+    private void setupNavigation() {
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            Fragment fragment;
+            if (item.getItemId() == R.id.nav_citas) {
+                fragment = new CitasFragment();
+            } else {
+                fragment = new ServiciosFragment();
+            }
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.nav_host_fragment, fragment)
+                    .commit();
+            return true;
+        });
+
+        // Seleccionar tab inicial
+        bottomNavigation.setSelectedItemId(R.id.nav_servicios);
     }
 
     private void setupToolbar() {
@@ -51,7 +76,6 @@ public class MainActivity extends AppCompatActivity {
 
         authViewModel.getErrorLiveData().observe(this, error -> {
             if (error != null) {
-                // Manejar error si no se pudo cargar perfil
                 authViewModel.clearError();
             }
         });
