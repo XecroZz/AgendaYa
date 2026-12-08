@@ -72,6 +72,15 @@
             app:layout_constraintEnd_toEndOf="parent">
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProbarAviso"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@android:drawable/ic_popup_reminder"
+                android:contentDescription="Probar aviso (5s)"
+                android:layout_marginEnd="4dp"/>
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCal"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"

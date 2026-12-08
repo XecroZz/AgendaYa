@@ -1,15 +1,17 @@
 package com.itq.agendaya.repository;
 
 import androidx.lifecycle.MutableLiveData;
+
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
-import com.google.firebase.firestore.Query;
 import com.itq.agendaya.model.Cita;
 import com.itq.agendaya.model.Servicio;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -80,14 +82,38 @@ public class AgendaRepository {
           .addOnFailureListener(e -> errorMsg.setValue(e.getMessage()));
     }
 
-    public void obtenerCitasPorUsuario(String uid, String rol, MutableLiveData<List<Cita>> citasLiveData) {
-        String queryField = "CLIENTE".equals(rol) ? "clienteId" : "proveedorId";
-        db.collection("citas").whereEqualTo(queryField, uid)
-                .orderBy("fecha", Query.Direction.DESCENDING)
-                .orderBy("hora", Query.Direction.DESCENDING)
+    public void obtenerCitasPorUsuario(String uid, String rol, MutableLiveData<List<Cita>> citasLiveData, MutableLiveData<String> errorLiveData) {
+        if (uid == null || uid.trim().isEmpty()) {
+            citasLiveData.setValue(new ArrayList<>());
+            return;
+        }
+
+        boolean esNegocio = "NEGOCIO".equalsIgnoreCase(rol != null ? rol.trim() : "");
+        String queryField = esNegocio ? "proveedorId" : "clienteId";
+
+        // Query sin orderBy para evitar exigir índice compuesto en Firestore
+        db.collection("citas")
+                .whereEqualTo(queryField, uid)
                 .addSnapshotListener((value, error) -> {
-                    if (error != null || value == null) return;
-                    citasLiveData.setValue(value.toObjects(Cita.class));
+                    if (error != null) {
+                        if (errorLiveData != null) {
+                            errorLiveData.setValue("Error de Firestore: " + error.getLocalizedMessage());
+                        }
+                        return;
+                    }
+                    if (value != null) {
+                        List<Cita> lista = value.toObjects(Cita.class);
+                        // Ordenamiento seguro en memoria Java
+                        Collections.sort(lista, (c1, c2) -> {
+                            if (c1.getCreadaEn() != 0 && c2.getCreadaEn() != 0) {
+                                return Long.compare(c2.getCreadaEn(), c1.getCreadaEn());
+                            }
+                            String fh1 = (c1.getFecha() != null ? c1.getFecha() : "") + (c1.getHora() != null ? c1.getHora() : "");
+                            String fh2 = (c2.getFecha() != null ? c2.getFecha() : "") + (c2.getHora() != null ? c2.getHora() : "");
+                            return fh2.compareTo(fh1);
+                        });
+                        citasLiveData.setValue(lista);
+                    }
                 });
     }
 

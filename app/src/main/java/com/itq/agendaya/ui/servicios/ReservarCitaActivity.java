@@ -12,10 +12,13 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointForward;
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.itq.agendaya.R;
 import com.itq.agendaya.model.Cita;
 import com.itq.agendaya.model.Usuario;
 import com.itq.agendaya.util.AgendaValidator;
+import com.itq.agendaya.util.CalendarHelper;
+import com.itq.agendaya.util.NotificationHelper;
 import com.itq.agendaya.viewmodel.AuthViewModel;
 import com.itq.agendaya.viewmodel.CitasViewModel;
 import java.text.SimpleDateFormat;
@@ -36,6 +39,7 @@ public class ReservarCitaActivity extends AppCompatActivity {
     private String fechaSeleccionada = null;
     private String horaSeleccionada = null;
     private Usuario usuarioActual = null;
+    private Cita ultimaCitaReservada = null;
 
     private Button btnFecha, btnConfirmar;
     private ChipGroup chipGroupHorarios;
@@ -104,8 +108,14 @@ public class ReservarCitaActivity extends AppCompatActivity {
 
         citasViewModel.getSuccessLiveData().observe(this, success -> {
             if (success != null && success) {
-                Toast.makeText(this, "Reserva confirmada exitosamente.", Toast.LENGTH_LONG).show();
-                finish();
+                if (ultimaCitaReservada != null) {
+                    NotificationHelper.mostrarNotificacionConfirmacion(this, ultimaCitaReservada);
+                    NotificationHelper.programarRecordatorio(this, ultimaCitaReservada);
+                    mostrarDialogoExito(ultimaCitaReservada);
+                } else {
+                    Toast.makeText(this, "Reserva confirmada exitosamente.", Toast.LENGTH_LONG).show();
+                    finish();
+                }
             }
         });
 
@@ -115,6 +125,19 @@ public class ReservarCitaActivity extends AppCompatActivity {
                 btnConfirmar.setEnabled(true); // permitir reintentar
             }
         });
+    }
+
+    private void mostrarDialogoExito(Cita cita) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("¡Cita confirmada!")
+                .setMessage("Tu reserva para " + cita.getServicioTitulo() + " el " + cita.getFecha() + " a las " + cita.getHora() + " ha sido confirmada.")
+                .setPositiveButton("Agregar al calendario", (dialog, which) -> {
+                    CalendarHelper.agregarCitaAlCalendario(ReservarCitaActivity.this, cita);
+                    finish();
+                })
+                .setNegativeButton("Listo", (dialog, which) -> finish())
+                .setCancelable(false)
+                .show();
     }
 
     private void showDatePicker() {
@@ -179,6 +202,7 @@ public class ReservarCitaActivity extends AppCompatActivity {
         cita.setEstado(Cita.ESTADO_CONFIRMADA);
         cita.setSlotKey(slotKey);
 
+        ultimaCitaReservada = cita;
         citasViewModel.reservarCita(cita);
     }
 }

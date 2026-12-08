@@ -26,7 +26,7 @@ public class CitasViewModel extends ViewModel {
     public LiveData<String> getErrorLiveData() { return errorLiveData; }
 
     public void cargarCitasUsuario(String uid, String rol) {
-        repository.obtenerCitasPorUsuario(uid, rol, citasLiveData);
+        repository.obtenerCitasPorUsuario(uid, rol, citasLiveData, errorLiveData);
     }
 
     public void cargarHorariosOcupados(String servicioId, String fecha) {

@@ -1,9 +1,14 @@
 package com.itq.agendaya;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -12,9 +17,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.itq.agendaya.ui.auth.LoginActivity;
 import com.itq.agendaya.ui.citas.CitasFragment;
 import com.itq.agendaya.ui.servicios.ServiciosFragment;
+import com.itq.agendaya.util.NotificationHelper;
 import com.itq.agendaya.viewmodel.AuthViewModel;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final int REQUEST_POST_NOTIFICATIONS = 101;
 
     private AuthViewModel authViewModel;
     private MaterialToolbar topAppBar;
@@ -29,12 +37,28 @@ public class MainActivity extends AppCompatActivity {
         topAppBar = findViewById(R.id.topAppBar);
         bottomNavigation = findViewById(R.id.bottomNavigation);
 
+        NotificationHelper.crearCanalNotificaciones(this);
+        checkNotificationPermission();
+
         setupToolbar();
         setupObservers();
         setupNavigation();
 
         // Cargar datos del perfil del usuario actual (nombre y rol)
         authViewModel.fetchCurrentUserProfile();
+    }
+
+    private void checkNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        REQUEST_POST_NOTIFICATIONS
+                );
+            }
+        }
     }
 
     private void setupNavigation() {

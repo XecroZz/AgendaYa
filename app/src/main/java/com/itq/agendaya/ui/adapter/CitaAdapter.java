@@ -6,13 +6,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.itq.agendaya.R;
 import com.itq.agendaya.model.Cita;
-import com.itq.agendaya.util.AgendaValidator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,6 +23,7 @@ public class CitaAdapter extends RecyclerView.Adapter<CitaAdapter.ViewHolder> {
     public interface OnCitaActionListener {
         void onCancelarCita(Cita cita);
         void onAgregarCalendario(Cita cita);
+        void onProbarAviso(Cita cita);
     }
 
     public CitaAdapter(OnCitaActionListener listener) {
@@ -55,10 +55,12 @@ public class CitaAdapter extends RecyclerView.Adapter<CitaAdapter.ViewHolder> {
             holder.chipEstado.setChipBackgroundColorResource(android.R.color.darker_gray);
             holder.btnCancelar.setVisibility(View.GONE);
             holder.btnCal.setVisibility(View.GONE);
+            holder.btnProbarAviso.setVisibility(View.GONE);
         } else {
             holder.chipEstado.setChipBackgroundColorResource(android.R.color.holo_green_light);
             holder.btnCancelar.setVisibility(View.VISIBLE);
             holder.btnCal.setVisibility(View.VISIBLE);
+            holder.btnProbarAviso.setVisibility(View.VISIBLE);
         }
 
         holder.btnCancelar.setOnClickListener(v -> {
@@ -71,6 +73,7 @@ public class CitaAdapter extends RecyclerView.Adapter<CitaAdapter.ViewHolder> {
         });
 
         holder.btnCal.setOnClickListener(v -> listener.onAgregarCalendario(c));
+        holder.btnProbarAviso.setOnClickListener(v -> listener.onProbarAviso(c));
     }
 
     @Override
@@ -82,6 +85,7 @@ public class CitaAdapter extends RecyclerView.Adapter<CitaAdapter.ViewHolder> {
         TextView tvServicio, tvFechaHora, tvNegocio, tvCliente;
         Chip chipEstado;
         Button btnCancelar, btnCal;
+        MaterialButton btnProbarAviso;
 
         ViewHolder(View itemView) {
             super(itemView);
@@ -92,6 +96,7 @@ public class CitaAdapter extends RecyclerView.Adapter<CitaAdapter.ViewHolder> {
             chipEstado = itemView.findViewById(R.id.chipEstado);
             btnCancelar = itemView.findViewById(R.id.btnCancelar);
             btnCal = itemView.findViewById(R.id.btnCal);
+            btnProbarAviso = itemView.findViewById(R.id.btnProbarAviso);
         }
     }
 }
