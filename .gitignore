@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Asegurar que el APK compilado y capturas no sean ignorados por git
+!apk/
+!apk/app-debug.apk
+!screenshots/
